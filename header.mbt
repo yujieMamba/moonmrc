@@ -74,7 +74,7 @@ pub fn Header::new(
       }
     }
   }
-  {
+  let result : Header = {
     shape: shape.copy(),
     mode,
     endian,
@@ -88,6 +88,8 @@ pub fn Header::new(
     labels: labels.copy(),
     extended,
   }
+  ignore(result.basis())
+  result
 }
 
 ///|
