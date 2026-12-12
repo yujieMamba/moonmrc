@@ -1,0 +1,6 @@
+import {
+  "moonbitlang/core/debug",
+  "yujieMamba/moonmrc" @mrc,
+}
+
+pkgtype(kind: "executable")

@@ -1,0 +1,5 @@
+import {
+  "yujieMamba/moonmrc" @mrc,
+}
+
+pkgtype(kind: "executable")
