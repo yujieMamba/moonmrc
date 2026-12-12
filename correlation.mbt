@@ -17,7 +17,8 @@ pub fn Grid::compare(
   guard self.shape() == other.shape() && self.shape() == mask.shape else {
     raise Invalid("comparison shapes")
   }
-  guard mask.count() >= 2 else {
+  let selected_count = mask.count()
+  guard selected_count >= 2 else {
     raise Invalid("comparison needs two selected voxels")
   }
   let left = self.masked_statistics(mask)
@@ -62,7 +63,7 @@ pub fn Grid::compare(
         other.values[i] / right.standard_deviation -
         right.mean / right.standard_deviation
       )
-    correlation = correlation + product / mask.count().to_double()
+    correlation = correlation + product / selected_count.to_double()
   }
   guard correlation.is_finite() && difference_mean.is_finite() else {
     raise Invalid("comparison overflow")

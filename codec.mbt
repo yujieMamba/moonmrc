@@ -85,7 +85,10 @@ pub fn write_mrc(
   put_int(data, 12, mode.number(), endian)
   put_int(data, 88, header.space_group, endian)
   put_int(data, 92, header.extended.length(), endian)
-  put_int(data, 108, 20140, endian)
+  for i = 0; i < 100; i = i + 1 {
+    data[96 + i] = header.extra[i]
+  }
+  put_int(data, 108, if mode == Float16 { 20141 } else { 20140 }, endian)
   data[208] = 77
   data[209] = 65
   data[210] = 80
@@ -116,6 +119,10 @@ pub fn write_mrc(
       mode,
       endian,
     )
+    if i == 0 {
+      low = value
+      high = value
+    }
     if value < low {
       low = value
     }

@@ -12,6 +12,7 @@ pub struct Header {
   origin : Array[Double]
   space_group : Int32
   labels : Array[String]
+  extra : Bytes
   extended : Bytes
 }
 
@@ -29,6 +30,7 @@ pub fn Header::new(
   space_group~ : Int32 = 1,
   labels~ : Array[String] = [],
   extended~ : Bytes = b"",
+  extra~ : Bytes = Bytes::make(100, 0),
   limits~ : Limits = Limits::default(),
 ) -> Header raise MrcError {
   guard shape.length() == 3 &&
@@ -74,6 +76,9 @@ pub fn Header::new(
       }
     }
   }
+  guard extra.length() == 100 else {
+    raise Invalid("reserved header must be 100 bytes")
+  }
   let result : Header = {
     shape: shape.copy(),
     mode,
@@ -87,6 +92,7 @@ pub fn Header::new(
     space_group,
     labels: labels.copy(),
     extended,
+    extra,
   }
   ignore(result.basis())
   result
@@ -140,6 +146,11 @@ pub fn Header::origin(self : Header) -> Array[Double] {
 ///|
 pub fn Header::labels(self : Header) -> Array[String] {
   self.labels.copy()
+}
+
+///|
+pub fn Header::extra(self : Header) -> Bytes {
+  self.extra
 }
 
 ///|
@@ -234,6 +245,7 @@ pub fn read_header(
     ],
     space_group=read_int(data, 88, endian),
     labels~,
+    extra=Bytes::from_array(Array::makei(100, i => data[96 + i])),
     extended=Bytes::from_array(Array::makei(extra, i => data[1024 + i])),
     limits~,
   )

@@ -45,38 +45,30 @@ fn half_encode(value : Double) -> Int32 raise MrcError {
   guard value.is_finite() && value.abs() <= 65504.0 else {
     raise Invalid("float16 range")
   }
-  let bits = Float::from_double(value).reinterpret_as_uint()
-  let sign = ((bits >> 16) & 32768U).reinterpret_as_int()
-  let exponent = ((bits >> 23) & 255U).reinterpret_as_int() - 127 + 15
-  let fraction = bits & 8388607U
-  if exponent <= 0 {
-    if exponent < -10 {
-      return sign
+  let sign = ((Float::from_double(value).reinterpret_as_uint() >> 16) & 32768U).reinterpret_as_int()
+  let target = value.abs()
+  let mut low = 0
+  let mut high = 31743
+  while low < high {
+    let middle = (low + high + 1) / 2
+    if half_decode(middle) <= target {
+      low = middle
+    } else {
+      high = middle - 1
     }
-    let full = fraction | 8388608U
-    let shift = 14 - exponent
-    let quotient = full >> shift
-    let remainder = full & ((1U << shift) - 1U)
-    let midpoint = 1U << (shift - 1)
-    let rounded = quotient +
-      (if remainder > midpoint ||
-        (remainder == midpoint && (quotient & 1U) == 1U) {
-        1U
-      } else {
-        0U
-      })
-    sign | rounded.reinterpret_as_int()
-  } else {
-    let quotient = fraction >> 13
-    let remainder = fraction & 8191U
-    let rounded = quotient +
-      (if remainder > 4096U || (remainder == 4096U && (quotient & 1U) == 1U) {
-        1U
-      } else {
-        0U
-      })
-    sign | ((exponent << 10) + rounded.reinterpret_as_int())
   }
+  if low == 31743 {
+    return sign | low
+  }
+  let below = half_decode(low)
+  let above = half_decode(low + 1)
+  let midpoint = (below + above) / 2.0
+  let rounded = if target > midpoint || (target == midpoint && (low & 1) == 1) {
+    low + 1
+  } else {
+    low
+  }
+  sign | rounded
 }
 
 ///|
