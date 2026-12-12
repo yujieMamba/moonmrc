@@ -1,0 +1,17 @@
+{
+  "python_struct_fixtures": 10,
+  "voxel_comparisons": 120,
+  "coordinate_comparisons": 30,
+  "mode_ids": [
+    0,
+    1,
+    2,
+    6,
+    12
+  ],
+  "byte_orders": [
+    "Little",
+    "Big"
+  ],
+  "method": "independent struct byte layout plus analytic cell-basis equations; no MoonBit invocation"
+}
