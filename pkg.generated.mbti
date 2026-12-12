@@ -1,0 +1,235 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "yujieMamba/moonmrc"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn audit_mrc(Bytes, relative_tolerance? : Double, limits? : Limits) -> HeaderAudit raise MrcError
+
+pub fn read_header(Bytes, limits? : Limits) -> Header raise MrcError
+
+pub fn read_mrc(Bytes, limits? : Limits, allow_trailing? : Bool) -> DensityMap raise MrcError
+
+pub fn validate_vector(Array[Double], Int32) -> Unit raise MrcError
+
+pub fn validate_work(Int32, Int32, Limits) -> Unit raise MrcError
+
+pub fn write_mrc(DensityMap, mode? : Mode, endian? : Endian, limits? : Limits) -> Bytes raise MrcError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror MrcError {
+  Invalid(String)
+  Unsupported(String)
+  Limit(String)
+  Truncated(String)
+}
+
+// Types and methods
+#derive(@debug.Debug)
+pub(all) enum Boundary {
+  Reject
+  Clamp
+  Fill(Double)
+}
+
+#derive(@debug.Debug)
+pub(all) struct Comparison {
+  count : Int32
+  correlation : Double
+  mean_difference : Double
+  rmse : Double
+  maximum_absolute_difference : Double
+}
+
+#derive(@debug.Debug)
+pub(all) struct Components {
+  labels : Array[Int32]
+  sizes : Array[Int32]
+}
+
+#derive(@debug.Debug)
+pub struct DensityMap {
+  header : Header
+  grid : Grid
+}
+pub fn DensityMap::box_mask(Self, Array[Double], Array[Double], limits? : Limits) -> Mask raise MrcError
+pub fn DensityMap::canonical_axes(Self, limits? : Limits) -> Self raise MrcError
+pub fn DensityMap::compare_registered(Self, Self, tolerance? : Double) -> Comparison raise MrcError
+pub fn DensityMap::crop(Self, Array[Int32], Array[Int32], limits? : Limits) -> Self raise MrcError
+pub fn DensityMap::gradient(Self, limits? : Limits) -> Array[Grid] raise MrcError
+pub fn DensityMap::grid(Self) -> Grid
+pub fn DensityMap::header(Self) -> Header
+pub fn DensityMap::new(Header, Grid) -> Self raise MrcError
+pub fn DensityMap::radial_profile(Self, Array[Double], Array[Double], limits? : Limits) -> RadialProfile raise MrcError
+pub fn DensityMap::reorder(Self, Array[Int32], limits? : Limits) -> Self raise MrcError
+pub fn DensityMap::replace_grid(Self, Grid) -> Self raise MrcError
+pub fn DensityMap::resample(Self, Header, boundary? : Boundary, limits? : Limits) -> Self raise MrcError
+pub fn DensityMap::sample_world(Self, Array[Double], boundary? : Boundary) -> Double raise MrcError
+pub fn DensityMap::spatial_moments(Self, threshold? : Double, limits? : Limits) -> SpatialMoments raise MrcError
+pub fn DensityMap::sphere_mask(Self, Array[Double], Double, limits? : Limits) -> Mask raise MrcError
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Endian {
+  Little
+  Big
+}
+
+#derive(@debug.Debug)
+pub struct Grid {
+  nx : Int32
+  ny : Int32
+  nz : Int32
+  values : Array[Double]
+}
+pub fn Grid::affine(Self, Double, Double) -> Self raise MrcError
+pub fn Grid::apply_mask(Self, Mask, outside? : Double) -> Self raise MrcError
+pub fn Grid::at(Self, Int32, Int32, Int32) -> Double raise MrcError
+pub fn Grid::clamp(Self, Double, Double) -> Self raise MrcError
+pub fn Grid::compare(Self, Self, mask? : Mask) -> Comparison raise MrcError
+pub fn Grid::gaussian(Self, Double, Int32, boundary? : Boundary, limits? : Limits) -> Self raise MrcError
+pub fn Grid::histogram(Self, Int32, Double, Double) -> Histogram raise MrcError
+pub fn Grid::masked_statistics(Self, Mask) -> Statistics raise MrcError
+pub fn Grid::nearest(Self, Array[Double], boundary? : Boundary) -> Double raise MrcError
+pub fn Grid::new(Int32, Int32, Int32, Array[Double], limits? : Limits) -> Self raise MrcError
+pub fn Grid::normalize_range(Self, Double, Double) -> Self raise MrcError
+pub fn Grid::plane(Self, Int32, Int32) -> Self raise MrcError
+pub fn Grid::project(Self, Int32, Reduction) -> Self raise MrcError
+pub fn Grid::quantile(Self, Double) -> Double raise MrcError
+pub fn Grid::shape(Self) -> Array[Int32]
+pub fn Grid::size(Self) -> Int32
+pub fn Grid::standardize(Self) -> Self raise MrcError
+pub fn Grid::statistics(Self) -> Statistics raise MrcError
+pub fn Grid::threshold(Self, Double, Double) -> Mask raise MrcError
+pub fn Grid::trilinear(Self, Array[Double], boundary? : Boundary) -> Double raise MrcError
+pub fn Grid::updated(Self, Int32, Int32, Int32, Double) -> Self raise MrcError
+pub fn Grid::values(Self) -> Array[Double]
+
+#derive(@debug.Debug)
+pub struct Header {
+  shape : Array[Int32]
+  mode : Mode
+  endian : Endian
+  starts : Array[Int32]
+  sampling : Array[Int32]
+  cell : Array[Double]
+  angles : Array[Double]
+  axes : Array[Int32]
+  origin : Array[Double]
+  space_group : Int32
+  labels : Array[String]
+  extra : Bytes
+  extended : Bytes
+}
+pub fn Header::angles(Self) -> Array[Double]
+pub fn Header::axes(Self) -> Array[Int32]
+pub fn Header::basis(Self) -> Array[Array[Double]] raise MrcError
+pub fn Header::bounds(Self) -> Array[Array[Double]] raise MrcError
+pub fn Header::cell(Self) -> Array[Double]
+pub fn Header::endian(Self) -> Endian
+pub fn Header::extended(Self) -> Bytes
+pub fn Header::extra(Self) -> Bytes
+pub fn Header::grid_coordinates(Self, Array[Double]) -> Array[Double] raise MrcError
+pub fn Header::labels(Self) -> Array[String]
+pub fn Header::mode(Self) -> Mode
+pub fn Header::new(Array[Int32], cell? : Array[Double], angles? : Array[Double], sampling? : Array[Int32], axes? : Array[Int32], starts? : Array[Int32], origin? : Array[Double], mode? : Mode, endian? : Endian, space_group? : Int32, labels? : Array[String], extended? : Bytes, extra? : Bytes, limits? : Limits) -> Self raise MrcError
+pub fn Header::origin(Self) -> Array[Double]
+pub fn Header::sampling(Self) -> Array[Int32]
+pub fn Header::shape(Self) -> Array[Int32]
+pub fn Header::space_group(Self) -> Int32
+pub fn Header::starts(Self) -> Array[Int32]
+pub fn Header::voxel_volume(Self) -> Double raise MrcError
+pub fn Header::world(Self, Array[Double]) -> Array[Double] raise MrcError
+
+#derive(@debug.Debug)
+pub(all) struct HeaderAudit {
+  actual : Statistics
+  declared_minimum : Double
+  declared_maximum : Double
+  declared_mean : Double
+  declared_deviation : Double
+  statistics_match : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Histogram {
+  counts : Array[Int32]
+  below : Int32
+  above : Int32
+  low : Double
+  high : Double
+}
+pub fn Histogram::cdf(Self) -> Array[Double] raise MrcError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Limits {
+  max_voxels : Int32
+  max_extended_bytes : Int32
+  max_work : Int32
+}
+pub fn Limits::default() -> Self
+
+#derive(@debug.Debug)
+pub struct Mask {
+  shape : Array[Int32]
+  selected : Array[Bool]
+}
+pub fn Mask::complement(Self) -> Self raise MrcError
+pub fn Mask::components(Self, diagonal? : Bool, limits? : Limits) -> Components raise MrcError
+pub fn Mask::count(Self) -> Int32
+pub fn Mask::intersection(Self, Self) -> Self raise MrcError
+pub fn Mask::new(Array[Int32], Array[Bool], limits? : Limits) -> Self raise MrcError
+pub fn Mask::remove_small(Self, Int32, diagonal? : Bool, limits? : Limits) -> Self raise MrcError
+pub fn Mask::shape(Self) -> Array[Int32]
+pub fn Mask::union(Self, Self) -> Self raise MrcError
+pub fn Mask::values(Self) -> Array[Bool]
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Mode {
+  Int8
+  Int16
+  Float32
+  UInt16
+  Float16
+}
+pub fn Mode::number(Self) -> Int32
+pub fn Mode::width(Self) -> Int32
+
+#derive(@debug.Debug)
+pub(all) struct RadialProfile {
+  counts : Array[Int32]
+  means : Array[Double]
+  below : Int32
+  above : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Reduction {
+  Sum
+  Mean
+  Maximum
+  Minimum
+}
+
+#derive(@debug.Debug)
+pub(all) struct SpatialMoments {
+  total_weight : Double
+  center : Array[Double]
+  covariance : Array[Array[Double]]
+}
+
+#derive(@debug.Debug)
+pub(all) struct Statistics {
+  count : Int32
+  minimum : Double
+  maximum : Double
+  mean : Double
+  standard_deviation : Double
+  rms : Double
+}
+
+// Type aliases
+
+// Traits
