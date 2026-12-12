@@ -10,7 +10,7 @@ test "independent Python struct mode 0 Little" {
   assert_eq(m.header.starts(), [-1, 2, 0])
   assert_eq(m.header.extended(), b"abcd")
   let actual = m.header.world([0.25, 0.5, 1.0])
-  let expected = [5.576431979849057, -0.30299940292632876, 1.534090712276018]
+  let expected = [5.5764319798491, -0.3029994029263, 1.5340907122760]
   for i = 0; i < 3; i = i + 1 {
     assert_true((actual[i] - expected[i]).abs() < 1.0e-10)
   }
@@ -29,7 +29,7 @@ test "independent Python struct mode 0 Big" {
   assert_eq(m.header.starts(), [-1, 2, 0])
   assert_eq(m.header.extended(), b"abcd")
   let actual = m.header.world([0.25, 0.5, 1.0])
-  let expected = [5.576431979849057, -0.30299940292632876, 1.534090712276018]
+  let expected = [5.5764319798491, -0.3029994029263, 1.5340907122760]
   for i = 0; i < 3; i = i + 1 {
     assert_true((actual[i] - expected[i]).abs() < 1.0e-10)
   }
@@ -48,7 +48,7 @@ test "independent Python struct mode 1 Little" {
   assert_eq(m.header.starts(), [-1, 2, 0])
   assert_eq(m.header.extended(), b"abcd")
   let actual = m.header.world([0.25, 0.5, 1.0])
-  let expected = [5.576431979849057, -0.30299940292632876, 1.534090712276018]
+  let expected = [5.5764319798491, -0.3029994029263, 1.5340907122760]
   for i = 0; i < 3; i = i + 1 {
     assert_true((actual[i] - expected[i]).abs() < 1.0e-10)
   }
@@ -67,7 +67,7 @@ test "independent Python struct mode 1 Big" {
   assert_eq(m.header.starts(), [-1, 2, 0])
   assert_eq(m.header.extended(), b"abcd")
   let actual = m.header.world([0.25, 0.5, 1.0])
-  let expected = [5.576431979849057, -0.30299940292632876, 1.534090712276018]
+  let expected = [5.5764319798491, -0.3029994029263, 1.5340907122760]
   for i = 0; i < 3; i = i + 1 {
     assert_true((actual[i] - expected[i]).abs() < 1.0e-10)
   }
@@ -86,7 +86,7 @@ test "independent Python struct mode 2 Little" {
   assert_eq(m.header.starts(), [-1, 2, 0])
   assert_eq(m.header.extended(), b"abcd")
   let actual = m.header.world([0.25, 0.5, 1.0])
-  let expected = [5.576431979849057, -0.30299940292632876, 1.534090712276018]
+  let expected = [5.5764319798491, -0.3029994029263, 1.5340907122760]
   for i = 0; i < 3; i = i + 1 {
     assert_true((actual[i] - expected[i]).abs() < 1.0e-10)
   }
@@ -105,7 +105,7 @@ test "independent Python struct mode 2 Big" {
   assert_eq(m.header.starts(), [-1, 2, 0])
   assert_eq(m.header.extended(), b"abcd")
   let actual = m.header.world([0.25, 0.5, 1.0])
-  let expected = [5.576431979849057, -0.30299940292632876, 1.534090712276018]
+  let expected = [5.5764319798491, -0.3029994029263, 1.5340907122760]
   for i = 0; i < 3; i = i + 1 {
     assert_true((actual[i] - expected[i]).abs() < 1.0e-10)
   }
@@ -124,7 +124,7 @@ test "independent Python struct mode 6 Little" {
   assert_eq(m.header.starts(), [-1, 2, 0])
   assert_eq(m.header.extended(), b"abcd")
   let actual = m.header.world([0.25, 0.5, 1.0])
-  let expected = [5.576431979849057, -0.30299940292632876, 1.534090712276018]
+  let expected = [5.5764319798491, -0.3029994029263, 1.5340907122760]
   for i = 0; i < 3; i = i + 1 {
     assert_true((actual[i] - expected[i]).abs() < 1.0e-10)
   }
@@ -143,7 +143,7 @@ test "independent Python struct mode 6 Big" {
   assert_eq(m.header.starts(), [-1, 2, 0])
   assert_eq(m.header.extended(), b"abcd")
   let actual = m.header.world([0.25, 0.5, 1.0])
-  let expected = [5.576431979849057, -0.30299940292632876, 1.534090712276018]
+  let expected = [5.5764319798491, -0.3029994029263, 1.5340907122760]
   for i = 0; i < 3; i = i + 1 {
     assert_true((actual[i] - expected[i]).abs() < 1.0e-10)
   }
@@ -162,7 +162,7 @@ test "independent Python struct mode 12 Little" {
   assert_eq(m.header.starts(), [-1, 2, 0])
   assert_eq(m.header.extended(), b"abcd")
   let actual = m.header.world([0.25, 0.5, 1.0])
-  let expected = [5.576431979849057, -0.30299940292632876, 1.534090712276018]
+  let expected = [5.5764319798491, -0.3029994029263, 1.5340907122760]
   for i = 0; i < 3; i = i + 1 {
     assert_true((actual[i] - expected[i]).abs() < 1.0e-10)
   }
@@ -181,7 +181,7 @@ test "independent Python struct mode 12 Big" {
   assert_eq(m.header.starts(), [-1, 2, 0])
   assert_eq(m.header.extended(), b"abcd")
   let actual = m.header.world([0.25, 0.5, 1.0])
-  let expected = [5.576431979849057, -0.30299940292632876, 1.534090712276018]
+  let expected = [5.5764319798491, -0.3029994029263, 1.5340907122760]
   for i = 0; i < 3; i = i + 1 {
     assert_true((actual[i] - expected[i]).abs() < 1.0e-10)
   }

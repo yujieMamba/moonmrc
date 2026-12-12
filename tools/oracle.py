@@ -47,7 +47,7 @@ def main():
                 '  assert_eq(m.header.starts(),[-1,2,0])\n'+
                 '  assert_eq(m.header.extended(),b"abcd")\n'+
                 '  let actual = m.header.world([0.25,0.5,1.0])\n'+
-                '  let expected = ['+','.join(repr(v) for v in expected)+']\n'+
+                '  let expected = ['+','.join(format(v,'.13f') for v in expected)+']\n'+
                 '  for i = 0; i < 3; i = i + 1 { assert_true((actual[i]-expected[i]).abs() < 1.0e-10) }\n'+
                 '  assert_true(audit_mrc(write_mrc(m)).statistics_match)\n}\n')
     with (ROOT/'oracle_fixtures_wbtest.mbt').open('w',encoding='utf-8',newline='\n') as stream: stream.write('\n'.join(tests))
